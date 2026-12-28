@@ -4,6 +4,23 @@ This project provides a minimal, self-hosted server that uses OpenAI's Whisper t
 
 While named "audiobook server," it can be used for any collection of MP3 files you wish to transcribe and play sequentially, such as lectures, podcasts, or personal recordings.
 
+## Why is a chapter missing from the player?
+
+AudioReader lists MP3 files in a book folder, but the [player](templates/player.html)
+queues only tracks with matching WebVTT captions. For a two-chapter test,
+put these files in the `books/Demo/` folder.
+
+```text
+01.mp3
+01.vtt
+02.mp3
+```
+
+Only chapter 01 is ready to play. Generate captions for `02.mp3` in the
+web interface or supply `02.vtt`, then reopen the player. Keep the base
+names identical and zero-pad the numbers because the [server](app.py)
+sorts filenames as text.
+
 ## Features
 
 *   **Self-Hosted:** Runs locally on your computer.
